@@ -621,7 +621,6 @@ struct ChatEvent: Codable, Identifiable, Equatable {
     /// A command the person ran from a card: its output, and `where` "mac" when it ran on the computer (with who
     /// approved it).
     var output: String?
-    var `where`: String?
     var approvedBy: String?
     var kv: [ArgRow]?
     var cmd: String?
