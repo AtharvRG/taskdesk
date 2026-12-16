@@ -1687,8 +1687,6 @@ export function Chat(props: {
   /** Multiplayer: the task whose agent (or workflow) started this one. */
   parent?: { id: string; title: string };
   /** The task's artifact preview the person closed: the header shows a chip that opens it again (same as V). */
-  closedPreview?: { label: string; url: string };
-  onReopenPreview?: () => void;
   onOpenTask?: (id: string) => boolean | void;
   onOpenDiff?: (path: string) => void;
   onMoveTask?: () => void;
@@ -3047,17 +3045,6 @@ export function Chat(props: {
             <IconButton className="phone-only" onClick={props.onServerBrowser} label={tr("Server browser")}>
               <I.server />
             </IconButton>
-          )}
-          {props.closedPreview && props.onReopenPreview && (
-            <Chip
-              className="chip chip-link preview-chip"
-              onClick={props.onReopenPreview}
-              data-tip={tr("Open the local browser again · V")}
-              aria-label={tr("Open the local browser again")}
-            >
-              <I.artifact />
-              <span className="chip-text">{props.closedPreview.label || tr("Local browser")}</span>
-            </Chip>
           )}
           {/* Later and Archive stay one click away when the quick actions are hidden (a narrow header, a phone): an idle
               task always offers Archive, whatever its last message was (docs/cards.md). */}

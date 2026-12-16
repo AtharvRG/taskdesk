@@ -361,8 +361,6 @@ button > svg, .icon-btn svg, .rowact svg { display: block; flex: none; }
   .chat-foot .composer-hint { display: none; }
   .chip { display: none; }
   /* The closed preview stays one click away: icon only. */
-  .chip.preview-chip { display: inline-flex; padding: 0 6px; }
-  .preview-chip .chip-text { display: none; }
   .seg { gap: 0; }
   .seg button { gap: 3px; }
   .seg .count { min-width: 14px; height: 14px; padding: 0 3px; font-size: var(--fs-2xs); }
@@ -1018,7 +1016,6 @@ div.out-row { cursor: default; }
 .chip-link { border: 0; cursor: pointer; }
 .chip-link:hover { background: var(--surface-strong); color: var(--ink); }
 .chip-link svg { width: 12px; height: 12px; }
-.preview-chip { align-self: center; max-width: 200px; margin-right: 4px; }
 .title-btn[data-tip^="Only"] { cursor: default; }
 
 .dialog.team-dialog { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 64px); }

@@ -1329,7 +1329,7 @@ export function App() {
   const toggleSide = useCallback(() => setSideOff((v) => { store.set("sideOff", v ? "0" : "1"); return !v; }), []);
   // Artifact previews next to the chat: one per task, kept when the person switches to another task and back,
   // and kept over a reload. Other tasks' panes stay mounted (hidden), so scroll and page state survive.
-  // Closing one keeps its address (`closed`), so V, ⌘K "Local browser" or the header's Local browser chip opens it again;
+  // Closing one keeps its address (`closed`), so V or ⌘K "Local browser" opens it again;
   // only the agent's next open_artifact replaces it.
   // The right panel's tabs per task (RightPanel.tsx, paneltabs.ts): which tools are open and which one shows. Kept over
   // a reload. A task without its own entry (never opened here, or no longer among the kept ones) starts closed
@@ -1342,7 +1342,7 @@ export function App() {
   const [shells, setShells] = useState<Record<string, TermSpec>>({});
   // Taskdesk's own Settings an agent opened for the person (`ui` open_artifact "#/settings/<section>", issue #1127),
   // per task: it waits in its task while another task (or none) is open and opens beside the chat when the person
-  // comes to it; `closed` once it was shown, so the Local browser chip and V open it again. Never a page in the local browser.
+  // comes to it; `closed` once it was shown, so V opens it again. Never a page in the local browser.
   // A newer page in the task's preview takes its place (`setPreviewFor`).
   const [settingsAsks, setSettingsAsks] = useState<Record<string, Link & { closed?: boolean }>>({});
   // `rev`: the page's version (server/previewwatch.ts); a newer one reloads the open pane (ArtifactPane).
@@ -4415,7 +4415,7 @@ export function App() {
   const kept = task ? previews[previewKey] : undefined;
   const preview = kept && !kept.closed ? kept : undefined;
   // An agent's Settings page for this task (issue #1127): opens beside the chat once the person is in the task, then
-  // waits as closed for the Local browser chip and V.
+  // waits as closed for V.
   const settingsAsk = task && !creating ? settingsAsks[task.id] : undefined;
   useEffect(() => {
     const section = task && settingsAsk && !settingsAsk.closed ? settingsSection(settingsAsk.url) : null;
@@ -4425,7 +4425,6 @@ export function App() {
     setSettingsAsks((m) => (m[task.id] ? { ...m, [task.id]: { ...m[task.id], closed: true } } : m));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [task?.id, settingsAsk, creating]);
-  const closedPreview = settingsAsk && !preview ? settingsAsk : kept?.closed ? kept : undefined;
   const browserDocked = browserDockMode && panelActive === "browser";
   // Details is a column of its own, shown while the tabbed side panel is closed (either one, never both): opening the
   // side panel hides it, closing the side panel brings it back while Details is on (`panel`, ⌘\\).
@@ -7664,8 +7663,6 @@ export function App() {
       sidePanelOpen={!!panelOpen}
       onToggleSidePanel={toggleSidePanel}
       onOpenDiff={devOn && !task.incognito && canDo(task, "terminal") ? (filePath) => { focusChangeFile(task.id, filePath); openTool(instanceOf(task.id, "changes")); } : undefined}
-      closedPreview={closedPreview}
-      onReopenPreview={togglePreview}
       onServerBrowser={server ? () => setBrowserOpen({ url: task && isMine(task) ? openBrowserAsk(task, events) : undefined }) : undefined}
       next={
         nextInput
